@@ -14,7 +14,7 @@ concurrency:
 jobs:
   test:
     name: Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # 26.04 images have no Python 3.9 build
     strategy:
       fail-fast: false
       matrix:
@@ -44,7 +44,7 @@ jobs:
 
   build:
     name: Build and check the distribution
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # 26.04 images have no Python 3.9 build
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
